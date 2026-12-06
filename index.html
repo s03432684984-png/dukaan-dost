@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123b35"><meta name="description" content="دکان دوست - دکان کا آسان حساب">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<title>دُکان دوست</title>
+</head>
+<body>
+<header><div><strong>دُکان دوست</strong><small>آپ کی دکان، آپ کا حساب</small></div><span id="net" class="pill">حالت چیک ہو رہی ہے</span></header>
+<main>
+<section class="hero"><div><h1>آج کا کاروبار</h1><p id="todayLabel"></p></div><button id="installBtn" class="secondary" hidden>ایپ انسٹال کریں</button></section>
+<section class="stats">
+<div><span>آج کی فروخت</span><b id="todaySales">₨ 0</b></div>
+<div><span>آج کا منافع*</span><b id="todayProfit">₨ 0</b></div>
+<div><span>گاہک</span><b id="customerCount">0</b></div>
+<div><span>مصنوعات</span><b id="productCount">0</b></div>
+<div><span>اسٹاک کی مالیت</span><b id="stockValue">₨ 0</b></div>
+<div><span>کل ادھار باقی</span><b id="dueTotal">₨ 0</b></div>
+</section>
+<nav id="nav">
+<button data-page="home" class="active">ہوم</button><button data-page="sale">فروخت</button><button data-page="customers">گاہک</button><button data-page="products">مصنوعات</button><button data-page="expenses">اخراجات</button><button data-page="reports">رپورٹ</button><button data-page="backup">بیک اَپ</button>
+</nav>
+<div id="notice" role="status"></div>
+<section id="page-home" class="page">
+<div class="panel"><h2>فوری کام</h2><div class="quick"><button data-go="sale">نئی فروخت</button><button data-go="customers">گاہک شامل کریں</button><button data-go="products">مصنوعات شامل کریں</button><button data-go="expenses">خرچہ درج کریں</button></div></div>
+<div class="panel"><h2>حالیہ فروخت</h2><div id="recentSales" class="empty">ابھی کوئی فروخت درج نہیں ہوئی۔</div></div>
+<p class="hint">* منافع کا حساب صرف ان مصنوعات پر ہوگا جن کی خرید قیمت درج کی گئی ہو۔ یہ ایپ مقامی ڈیوائس میں ڈیٹا محفوظ کرتی ہے؛ کلاؤڈ سنک اور آن لائن لاگ اِن شامل نہیں۔</p>
+</section>
+<section id="page-sale" class="page" hidden>
+<div class="panel"><h2>نئی فروخت / رسید</h2>
+<form id="saleForm">
+<label>گاہک (اختیاری)<select id="saleCustomer"><option value="">عام گاہک</option></select></label>
+<div class="row"><label class="grow">مصنوعات<select id="saleProduct" required></select></label><label class="qty">تعداد<input id="saleQty" type="number" min="1" step="1" value="1" required></label></div>
+<button type="button" id="addCart" class="secondary">فہرست میں شامل کریں</button>
+<div id="cartList" class="empty">فروخت کی فہرست خالی ہے۔</div>
+<div class="total">کل رقم: <strong id="cartTotal">₨ 0</strong></div>
+<label>وصول شدہ رقم<input id="paidAmount" type="number" min="0" step=".01" value="0" required></label>
+<label>ادائیگی کا طریقہ<select id="paymentMethod"><option>نقد</option><option>بینک</option><option>موبائل والٹ</option><option>جزوی / ادھار</option></select></label>
+<label>نوٹ (اختیاری)<input id="saleNote" maxlength="180" placeholder="مثلاً گھر پہنچانا ہے"></label>
+<button type="submit">فروخت محفوظ کریں اور رسید بنائیں</button>
+</form></div>
+<div class="panel"><h2>فروخت کی تاریخ</h2><div id="salesHistory" class="empty"></div></div>
+</section>
+<section id="page-customers" class="page" hidden>
+<div class="panel"><h2>گاہک شامل کریں</h2><form id="customerForm"><label>نام<input id="customerName" required maxlength="80"></label><label>فون نمبر<input id="customerPhone" inputmode="tel" maxlength="25"></label><label>ابتدائی بقایا (روپے)<input id="customerOpening" type="number" min="0" step=".01" value="0"></label><button>گاہک محفوظ کریں</button></form></div>
+<div class="panel"><h2>گاہکوں کی فہرست</h2><div id="customersList" class="empty"></div></div>
+</section>
+<section id="page-products" class="page" hidden>
+<div class="panel"><h2>مصنوعات شامل کریں</h2><form id="productForm"><label>نام<input id="productName" required maxlength="100"></label><div class="row"><label class="grow">خرید قیمت<input id="productCost" type="number" min="0" step=".01" value="0" required></label><label class="grow">فروخت قیمت<input id="productPrice" type="number" min="0" step=".01" min="0" required></label></div><div class="row"><label class="grow">موجودہ اسٹاک<input id="productStock" type="number" min="0" step="1" value="0" required></label><label class="grow">کم اسٹاک حد<input id="productLow" type="number" min="0" step="1" value="5"></label></div><button>مصنوعات محفوظ کریں</button></form></div>
+<div class="panel"><h2>اسٹاک / مصنوعات</h2><div id="productsList" class="empty"></div></div>
+</section>
+<section id="page-expenses" class="page" hidden>
+<div class="panel"><h2>اخراجات درج کریں</h2><form id="expenseForm"><label>خرچے کی تفصیل<input id="expenseTitle" required maxlength="100" placeholder="مثلاً بجلی کا بل"></label><label>رقم (روپے)<input id="expenseAmount" type="number" min=".01" step=".01" required></label><label>تاریخ<input id="expenseDate" type="date" required></label><button>خرچہ محفوظ کریں</button></form></div>
+<div class="panel"><h2>اخراجات کی فہرست</h2><div id="expensesList" class="empty"></div></div>
+</section>
+<section id="page-reports" class="page" hidden>
+<div class="panel"><h2>کاروباری رپورٹ</h2><label>رپورٹ کی تاریخ<input id="reportDate" type="date"></label><div id="reportOutput"></div><button id="printReport" class="secondary">رپورٹ پرنٹ کریں</button></div>
+<div class="panel"><h2>ادھار وصولی</h2><div id="duesList" class="empty"></div></div>
+</section>
+<section id="page-backup" class="page" hidden>
+<div class="panel"><h2>ڈیٹا بیک اَپ</h2><p>اپنے ریکارڈ کی JSON فائل ڈاؤن لوڈ کریں اور محفوظ جگہ رکھیں۔ نیا موبائل یا براؤزر استعمال کرنے پر یہی فائل واپس درآمد کریں۔</p><button id="exportBtn">بیک اَپ ڈاؤن لوڈ کریں</button><label class="file">بیک اَپ واپس درآمد کریں<input id="importFile" type="file" accept="application/json,.json"></label><p class="warning">اہم: درآمد کرنے سے موجودہ ڈیٹا بدل جائے گا۔ پہلے موجودہ ڈیٹا کا بیک اَپ ضرور بنائیں۔</p><button id="clearBtn" class="danger">تمام ڈیٹا مٹائیں</button></div>
+<div class="panel"><h2>اہم معلومات</h2><p>یہ ورژن اسی براؤزر اور ڈیوائس میں آف لائن کام کرتا ہے۔ اسے حقیقی حساس کاروباری استعمال سے پہلے محفوظ بیک اَپ رکھیں۔ یہ ورژن کلاؤڈ، متعدد ملازمین کے لاگ اِن، آن لائن سنک یا سرور سیکیورٹی فراہم نہیں کرتا۔</p></div>
+</section>
+</main>
+<footer>دُکان دوست • آسان حساب، بہتر کاروبار</footer>
+<script src="app.js"></script><script>if('serviceWorker'in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
+</body></html>

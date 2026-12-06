@@ -1,0 +1,11 @@
+{
+  "name": "دُکان دوست",
+  "short_name": "دکان دوست",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f7f4",
+  "theme_color": "#123b35",
+  "lang": "ur",
+  "dir": "rtl",
+  "icons": []
+}
